@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Search, Star, ChevronDown, Loader2 } from "lucide-react";
+import { Search, Star, ChevronDown, Loader2, PauseCircle } from "lucide-react";
 import { BottomNav } from "../../components/BottomNav";
 import { SideNav } from "../../components/SideNav";
 import { useRouter } from "next/navigation";
@@ -90,6 +90,22 @@ export default function ExplorePage() {
             <p className="text-[15px] md:text-lg text-black/80 font-medium">
               Find people to learn from and teach based on your skills.
             </p>
+          </div>
+
+          <div
+            className="session-pause-banner mb-6 overflow-hidden rounded-xl border border-amber-300 bg-amber-50 py-3 text-amber-950 shadow-sm"
+            role="status"
+            aria-label="SkillLoop is pausing sessions."
+          >
+            <div className="session-pause-banner__track" aria-hidden="true">
+              {[0, 1].map((item) => (
+                <div className="session-pause-banner__message" key={item}>
+                  <PauseCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span>SkillLoop is pausing sessions.</span>
+                  <span className="text-amber-700/70">We’ll let you know when they resume.</span>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="relative w-full mb-6">

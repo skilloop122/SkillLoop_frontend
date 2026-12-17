@@ -130,3 +130,43 @@
     @apply font-sans;
   }
 }
+
+@keyframes session-pause-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.session-pause-banner__track {
+  display: flex;
+  width: max-content;
+  animation: session-pause-scroll 18s linear infinite;
+}
+
+.session-pause-banner__message {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: max-content;
+  padding-inline: 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.session-pause-banner:hover .session-pause-banner__track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-pause-banner__track {
+    width: 100%;
+    animation: none;
+  }
+
+  .session-pause-banner__message:not(:first-child) {
+    display: none;
+  }
+}
