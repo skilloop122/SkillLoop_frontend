@@ -101,8 +101,8 @@ export default function ExplorePage() {
               {[0, 1].map((item) => (
                 <div className="session-pause-banner__message" key={item}>
                   <PauseCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <span>SkillLoop is pausing sessions.</span>
-                  <span className="text-amber-700/70">We’ll let you know when they resume.</span>
+                  <span>Holiday Break (Dec 19 – Jan 3): Live sessions are paused and</span>
+                  <span className="text-amber-700/70">will resume Monday, January 4, 2027.</span>
                 </div>
               ))}
             </div>
